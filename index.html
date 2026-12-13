@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>F-Token Clicker 4:3</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: #120b00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: auto;
+    padding: 10px;
+  }
+
+  .game-screen {
+    width: 720px;
+    height: 1610px;
+    max-width: 98vw;
+    max-height: 96vh;
+    background: linear-gradient(180deg, #b86b00 0%, #d98200 50%, #995200 100%);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(255, 190, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .dark-gold {
+    color: #3d2400;
+    text-shadow: 0 1px 1px rgba(255, 215, 0, 0.45);
+    font-weight: 900;
+  }
+
+  .top-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .left-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #fps-counter {
+    font-size: 20px;
+    letter-spacing: 1px;
+    background: rgba(255, 225, 150, 0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(61, 36, 0, 0.3);
+  }
+
+  #sound-btn {
+    background: linear-gradient(180deg, #ffd24c 0%, #e09600 100%);
+    border: 2px solid #5c3700;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #3d2400;
+    cursor: pointer;
+  }
+
+  #res-select {
+    background: linear-gradient(180deg, #ffd24c 0%, #e09600 100%);
+    border: 2px solid #5c3700;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #3d2400;
+    cursor: pointer;
+    outline: none;
+  }
+
+  #score-display {
+    font-size: 44px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .level-box {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .level-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .xp-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(61, 36, 0, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #4a2800;
+  }
+
+  .xp-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffe666 0%, #fff7b2 100%);
+    will-change: width;
+  }
+
+  .arena-4-3 {
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 4 / 3;
+    max-height: 45%;
+    border: 2px solid rgba(61, 36, 0, 0.25);
+    border-radius: 18px;
+    background: rgba(255, 170, 0, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin: 6px 0;
+    contain: layout style paint;
+  }
+
+  .token-btn {
+    width: 58%;
+    height: 58%;
+    cursor: pointer;
+    transform: translateZ(0);
+    will-change: transform;
+    transition: transform 0.05s ease-out;
+  }
+
+  .token-btn:active {
+    transform: scale3d(0.92, 0.92, 1);
+  }
+
+  .bottom-panel {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 235, 190, 0.9);
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .upgrades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .upg-btn {
+    background: linear-gradient(180deg, #ffd24c 0%, #e09600 100%);
+    border: 2px solid #5c3700;
+    border-radius: 10px;
+    padding: 8px 6px;
+    cursor: pointer;
+    text-align: center;
+    transform: translateZ(0);
+  }
+
+  .upg-btn:active:not(:disabled) {
+    transform: scale3d(0.96, 0.96, 1);
+  }
+
+  .upg-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .upg-title {
+    font-size: 13px;
+    display: block;
+  }
+
+  .upg-cost {
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .floating-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff3b0;
+    text-shadow: 0 2px 3px #3d2400;
+    will-change: transform, opacity;
+    animation: floatUp 0.65s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translate3d(var(--x), var(--y), 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--x), calc(var(--y) - 65px), 0) scale(1.15);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="game-screen" id="game-container">
+  <div class="top-bar">
+    <div class="header-row">
+      <div class="left-controls">
+        <div id="fps-counter" class="dark-gold">60</div>
+        <button id="sound-btn" title="Вкл/Выкл звук">🔊</button>
+      </div>
+      <select id="res-select" title="Выбор разрешения">
+        <option value="720x1610" selected>720 × 1610</option>
+        <option value="640x480">640 × 480 (4:3)</option>
+        <option value="800x600">800 × 600 (4:3)</option>
+        <option value="1024x768">1024 × 768 (4:3)</option>
+        <option value="1280x960">1280 × 960 (4:3)</option>
+        <option value="1920x1080">1920 × 1080 (Full HD)</option>
+      </select>
+    </div>
+
+    <div id="score-display" class="dark-gold">0</div>
+
+    <div class="level-box">
+      <div class="level-header">
+        <span class="dark-gold" id="level-label">Уровень 1 (x1)</span>
+        <span class="dark-gold" id="xp-label">0 / 25 кликов</span>
+      </div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arena-4-3" id="arena">
+    <svg class="token-btn" id="coin" viewBox="0 0 200 200" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="goldGrad" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fff48f"/>
+          <stop offset="45%" stop-color="#ffcc00"/>
+          <stop offset="85%" stop-color="#d47a00"/>
+          <stop offset="100%" stop-color="#8a4700"/>
+        </radialGradient>
+        <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe680"/>
+          <stop offset="50%" stop-color="#c97a00"/>
+          <stop offset="100%" stop-color="#703b00"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="100" cy="100" r="86" fill="rgba(40, 20, 0, 0.35)"/>
+
+      <path d="M 100 18 A 82 82 0 1 1 32 145 L 48 135 A 63 63 0 1 0 100 37 Z" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+      <path d="M 22 75 A 82 82 0 0 0 26 130 L 44 123 A 63 63 0 0 1 40 82 Z" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+      <polygon points="40,152 55,142 66,156 50,166" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+
+      <circle cx="100" cy="100" r="62" fill="#3d1e00"/>
+
+      <polygon points="52,52 75,65 65,75" fill="#fff2a6" stroke="#4a2800" stroke-width="1.5"/>
+      <polygon points="148,52 135,75 125,65" fill="#ffd24c" stroke="#4a2800" stroke-width="1.5"/>
+      <polygon points="148,148 125,135 135,125" fill="#b86b00" stroke="#4a2800" stroke-width="1.5"/>
+      <polygon points="52,148 65,125 75,135" fill="#ffd24c" stroke="#4a2800" stroke-width="1.5"/>
+
+      <polygon points="100,4 111,48 89,48" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+      <polygon points="100,196 111,152 89,152" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+      <polygon points="4,100 48,89 48,111" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+      <polygon points="196,100 152,89 152,111" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2"/>
+
+      <circle cx="100" cy="100" r="54" fill="url(#rimGrad)" stroke="#4a2800" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="46" fill="url(#goldGrad)" stroke="#7a4200" stroke-width="2"/>
+
+      <ellipse cx="76" cy="76" rx="10" ry="7" transform="rotate(-35 76 76)" fill="#ffffff" opacity="0.75"/>
+
+      <path d="M 83 68 H 121 V 82 H 98 V 93 H 117 V 107 H 98 V 133 H 83 Z" fill="#ffffff" stroke="#b86b00" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="bottom-panel">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-label dark-gold">Кликов</div>
+        <div class="stat-value dark-gold" id="total-clicks">0</div>
+      </div>
+      <div>
+        <div class="stat-label dark-gold">За клик</div>
+        <div class="stat-value dark-gold" id="click-power">+1</div>
+      </div>
+      <div>
+        <div class="stat-label dark-gold">Автоклик</div>
+        <div class="stat-value dark-gold" id="auto-cps">0 /с</div>
+      </div>
+    </div>
+
+    <div class="upgrades">
+      <button class="upg-btn" id="btn-power">
+        <span class="upg-title dark-gold">Сила +1</span>
+        <span class="upg-cost dark-gold" id="cost-power">Цена: 15</span>
+      </button>
+      <button class="upg-btn" id="btn-auto">
+        <span class="upg-title dark-gold">Авто +1/с</span>
+        <span class="upg-cost dark-gold" id="cost-auto">Цена: 50</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let score = 0;
+  let totalClicks = 0;
+  let clickPower = 1;
+  let autoCps = 0;
+
+  let level = 1;
+  let xp = 0;
+  let xpNeeded = 25;
+
+  let powerCost = 15;
+  let autoCost = 50;
+  let soundEnabled = true;
+
+  let audioCtx = null;
